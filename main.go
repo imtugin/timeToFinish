@@ -1,0 +1,49 @@
+package main
+
+import (
+	"fmt"
+	"log"
+	"time"
+)
+
+// хочу писать сколько крыжек осталось сделать. Программа будет рассчитывать сколько у меня есть свободного времени, допустим до 23.00
+
+func main() {
+	lost := 0 // оставшееся количество крыжек
+	layout := "3:04pm"
+	now := time.Now()
+	manufacturedArticleTime, err := time.ParseDuration("55m")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	// нужно посчитать сколько минут осталось до 23.00 от текущего времени
+	end, err := time.Parse("2006-Jan-2 3:04pm MST", "2026-Dec-6 11:00pm MSK")
+	if err != nil {
+		log.Fatal(err)
+	}
+	untilTime := time.Until(end)
+	fmt.Println("Input:")
+	fmt.Println("How match lids need make?")
+	fmt.Scanln(&lost)
+	fmt.Println("Now:", now.Format(layout))
+	fmt.Println("Stop working:", end.Format(layout))
+	fmt.Println("Lost time:", untilTime)
+	//для начала сколько я успею сделать крыжек до этого времени
+	manufacturedArticleNumbers := 0
+	timeTemp := now
+	for i := 1; i <= lost; i++ {
+		timeTemp = timeTemp.Add(manufacturedArticleTime)
+		if timeTemp.After(end) {
+			break
+		} else {
+			manufacturedArticleNumbers++
+		}
+	}
+	fmt.Println()
+	fmt.Println("Calculation:")
+	fmt.Println("I can make", manufacturedArticleNumbers)
+	fmt.Println("I`ll finish at", timeTemp.Format("3:04 pm"))
+	fmt.Println("I have time to the rest", end.Sub(timeTemp))
+
+}
