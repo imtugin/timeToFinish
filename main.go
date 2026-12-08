@@ -2,7 +2,6 @@ package main
 
 // нужно автоматическое определение смены добавить
 // эта программа считает сколько у меня есть свободного времени на работе
-// нужно определение локации сделать принудительно мск для времени
 import (
 	"fmt"
 	"log"
@@ -51,6 +50,7 @@ func main() {
 	fmt.Println("Calculation:")
 	fmt.Println("I can make", manufacturedArticleNumbers)
 	fmt.Println("I`ll finish at", timeTemp.Format("3:04 pm"))
-	fmt.Println("I have time to the rest", end.Sub(timeTemp))
+
+	fmt.Printf("I have time to the rest %v\n", end.Sub(timeTemp)) // нужно не выводить секунды
 
 }
