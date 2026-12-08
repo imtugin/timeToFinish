@@ -13,7 +13,8 @@ import (
 func main() {
 	lost := 0 // оставшееся количество крыжек
 	layout := "3:04pm"
-	now := time.Now()
+	loc, err := time.LoadLocation("Europe/Moscow")
+	now := time.Now().In(loc)
 	manufacturedArticleTime, err := time.ParseDuration("55m")
 	if err != nil {
 		log.Fatal(err)
