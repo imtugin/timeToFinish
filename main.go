@@ -18,10 +18,14 @@ func main() {
 	}
 
 	// нужно посчитать сколько минут осталось до 23.00 от текущего времени
-	end, err := time.Parse("2006-Jan-2 3:04pm MST", "2026-Dec-6 11:00pm MSK")
-	if err != nil {
-		log.Fatal(err)
-	}
+	end := time.Date(
+		now.Year(),
+		now.Month(),
+		now.Day(),
+		23, 0, 0, 0,
+		now.Location(),
+	)
+	// считает время до установленной даты - 6 декабря. Но сегодня, допутсим, уже 8 декабря. Нужно сегодняшнюю дату, 11 вечера устанавливать для рассчёта
 	untilTime := time.Until(end)
 	fmt.Println("I have time is:", untilTime)
 	fmt.Println("Input:")
