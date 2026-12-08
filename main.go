@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"log"
 	"time"
-	"time/tzdata"
+	_ "time/tzdata"
 )
 
 func main() {
