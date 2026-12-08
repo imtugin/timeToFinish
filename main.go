@@ -18,13 +18,27 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	// нужно посчитать сколько минут осталось до 23.00 от текущего времени
+	var stopHour int
+	if now.After(time.Date(
+		now.Year(),
+		now.Month(),
+		now.Day(),
+		6, 30, 0, 0, loc,
+	)) && now.Before(
+		now.Year(),
+		now.Month(),
+		now.Day(),
+		14, 0, 0, 0, loc,
+	) {
+		stopHour = 14
+	}
+
 	end := time.Date(
 		now.Year(),
 		now.Month(),
 		now.Day(),
-		23, 0, 0, 0,
-		now.Location(),
+		stopHour, 0, 0, 0,
+		loc,
 	)
 	// считает время до установленной даты - 6 декабря. Но сегодня, допутсим, уже 8 декабря. Нужно сегодняшнюю дату, 11 вечера устанавливать для рассчёта
 	untilTime := time.Until(end)
