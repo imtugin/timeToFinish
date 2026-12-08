@@ -23,6 +23,7 @@ func main() {
 		log.Fatal(err)
 	}
 	untilTime := time.Until(end)
+	fmt.Println("I have time is:", untilTime)
 	fmt.Println("Input:")
 	fmt.Println("How match lids need make?")
 	fmt.Scanln(&lost)
