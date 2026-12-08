@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"log"
 	"time"
+	"time/tzdata"
 )
 
 func main() {
@@ -17,14 +18,13 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	msk := time.FixedZone("MSK", 3*60*60)
 	// нужно посчитать сколько минут осталось до 23.00 от текущего времени
 	end := time.Date(
 		now.Year(),
 		now.Month(),
 		now.Day(),
 		23, 0, 0, 0,
-		msk,
+		now.Location(),
 	)
 	// считает время до установленной даты - 6 декабря. Но сегодня, допутсим, уже 8 декабря. Нужно сегодняшнюю дату, 11 вечера устанавливать для рассчёта
 	untilTime := time.Until(end)
